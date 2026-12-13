@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Get PasteMan</title>
+    <link rel="icon" href="/assets/icon-64.png">
+    <link rel="stylesheet" href="/assets/style.css?v=1cdb5298">
+  </head>
+  <body class="plain">
+    <main class="doc">
+      <img src="/assets/icon-256.png" alt="" width="96" height="96">
+      <h1>Get PasteMan</h1>
+      <p class="actions">
+        <a class="button" href="https://apps.apple.com/app/id6837246536">Download on the App Store</a>
+        <a class="button" href="/download/PasteMan.apk" download>Download Android APK</a>
+      </p>
+      <p><a id="all" href="/en/download/">All downloads</a></p>
+    </main>
+    <script>
+      (function () {
+        var supported = ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es"];
+        function pick(tag) {
+          tag = (tag || "").toLowerCase();
+          if (tag.indexOf("zh") === 0) {
+            return /hant|tw|hk|mo/.test(tag) ? "zh-Hant" : "zh-Hans";
+          }
+          var base = tag.split("-")[0];
+          return supported.indexOf(base) >= 0 ? base : null;
+        }
+        var found = "en";
+        var tags = navigator.languages || [navigator.language];
+        for (var i = 0; i < tags.length; i++) {
+          var match = pick(tags[i]);
+          if (match) { found = match; break; }
+        }
+        var page = "/" + found + "/download/";
+        document.getElementById("all").href = page;
+        var appStore = "https://apps.apple.com/app/id6837246536";
+        var agent = navigator.userAgent;
+        if (/Android/i.test(agent)) location.replace(page + "#android");
+        else if (appStore && /iPhone|iPad|iPod|Macintosh/.test(agent)) location.replace(appStore);
+        else location.replace(page);
+      })();
+    </script>
+  </body>
+</html>
